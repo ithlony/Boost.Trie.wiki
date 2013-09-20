@@ -5,13 +5,13 @@ My implementation of the trie container, Boost.Trie, is a generic oriented conta
 ## Implementation
 
 Boost.Trie comprises of two kinds of nodes: 
-### Trie_node, 
-which is the node as that in ordinary trie, we one by one use each element in a key to travel down the trie from root node to its child node, and to its grandchild... till the node which represents the last element of the key - that mean we find the key in trie, or till we could not find a node that represents the next element.
+### Trie_node
+It is the node as that in ordinary trie, we one by one use each element in a key to travel down the trie from root node to its child node, and to its grandchild... till the node which represents the last element of the key - that mean we find the key in trie, or till we could not find a node that represents the next element.
 In order to make it generic, an inner generic key-value container is need in trie_node for maintaining the relationship between a trie_node and its children nodes, I use std::map here, which could also help sort the children.
 To make the begin(), end(), rbegin(), rend() function run in constant time, two members named 'leftmost_value_node' and 'right_most_value_node' are put in each node, so that we can quickly and conveniently maintaining the members after each time we modified the nodes of trie. And that not only benefits such functions like begin(), end(), but also helps return a range of iterators under a common prefix efficiently. 
 
-### Value_node, 
-which actually stores values that mapped by a certain key. If a key-value pair is in trie, the last trie_node reached by key contains a value_node storing the value. In order to store multi values, the value_node has two members name 'pred' and 'next', which make the values mapped to a same key form a list.
+### Value_node 
+It actually stores values that mapped by a certain key. If a key-value pair is in trie, the last trie_node reached by key contains a value_node storing the value. In order to store multi values, the value_node has two members name 'pred' and 'next', which make the values mapped to a same key form a list.
 
 On the above design, it will take too much time in iteration, so I added two additional members to link all the trie_nodes which contain value_nodes to a list, that hugely optimize the performance of iteration.
 
